@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Triage review queue · Parcelly (demo)</title>
+<style>
+  :root { --ink:#14213d; --muted:#5c677d; --line:#e3e7ef; --bg:#f6f7fb; --card:#fff; --red:#c0392b; --amber:#b9770e; --green:#1e8449; --blue:#2e5aac; }
+  * { box-sizing:border-box } body { margin:0; font:14px/1.5 "Segoe UI",system-ui,sans-serif; color:var(--ink); background:var(--bg) }
+  header { display:flex; align-items:center; gap:16px; padding:14px 24px; background:var(--ink); color:#fff }
+  header h1 { font-size:16px; margin:0; font-weight:600 } header .tag { font-size:12px; opacity:.75 }
+  .stats { display:flex; gap:10px; margin-left:auto } .stat { background:rgba(255,255,255,.1); padding:4px 10px; border-radius:20px; font-size:12px }
+  main { display:grid; grid-template-columns:360px 1fr; height:calc(100vh - 52px) }
+  #list { overflow:auto; border-right:1px solid var(--line); background:var(--card) }
+  .item { padding:12px 16px; border-bottom:1px solid var(--line); cursor:pointer } .item:hover, .item.active { background:#eef2fb }
+  .row { display:flex; gap:6px; align-items:center; flex-wrap:wrap } .subj { font-weight:600; margin:4px 0 2px }
+  .pill { font-size:11px; padding:1px 8px; border-radius:10px; border:1px solid var(--line); color:var(--muted) }
+  .P1 { background:#fdecea; color:var(--red); border-color:#f5c6c0 } .P2 { background:#fef5e7; color:var(--amber); border-color:#f8dfb0 }
+  .esc { background:#fdecea; color:var(--red); border-color:#f5c6c0 } .rev { background:#e9f7ef; color:var(--green); border-color:#bfe6cf }
+  .done { opacity:.5 } #detail { overflow:auto; padding:24px 32px }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin-bottom:14px }
+  .card h3 { margin:0 0 8px; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted) }
+  pre { white-space:pre-wrap; margin:0; font:13px/1.5 "Segoe UI",system-ui,sans-serif }
+  textarea { width:100%; min-height:140px; font:inherit; padding:10px; border:1px solid var(--line); border-radius:8px }
+  ul { margin:0; padding-left:18px } .btns { display:flex; gap:8px; margin-top:10px }
+  button { font:inherit; padding:8px 14px; border-radius:8px; border:1px solid var(--line); background:#fff; cursor:pointer }
+  button.primary { background:var(--blue); color:#fff; border-color:var(--blue) } button.danger { color:var(--red) }
+  .note { color:var(--muted); font-size:12px; margin-top:8px } .kv { display:grid; grid-template-columns:140px 1fr; gap:4px 12px }
+</style>
+</head>
+<body>
+<header><h1>Triage review queue</h1><span class="tag" id="mode"></span><div class="stats" id="stats"></div></header>
+<main><div id="list"></div><div id="detail"><p class="note">Select a ticket.</p></div></main>
+<script>
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+let items = [], current = null;
+async function load() {
+  const data = await (await fetch("/api/queue")).json();
+  items = data.items;
+  document.getElementById("mode").textContent = data.mode === "live" ? "Claude · live" : "offline baseline · no API key";
+  const e = items.filter((i) => i.decision.status === "escalate").length;
+  document.getElementById("stats").innerHTML = `<span class="stat">${items.length} tickets</span><span class="stat">${e} escalated</span><span class="stat">${items.length - e} ready for review</span><span class="stat">auto-send: off</span>`;
+  renderList(); if (items[0]) show(items[0].ticketId);
+}
+function renderList() {
+  document.getElementById("list").innerHTML = items.map((i) => `
+    <div class="item ${i.ticketId === current ? "active" : ""} ${i.reviewed ? "done" : ""}" onclick="show('${i.ticketId}')">
+      <div class="row"><span class="pill ${i.decision.priority}">${i.decision.priority}</span>
+      <span class="pill ${i.decision.status === "escalate" ? "esc" : "rev"}">${i.decision.status === "escalate" ? "escalate" : "review"}</span>
+      <span class="pill">${esc(i.decision.team)}</span>${i.reviewed ? `<span class="pill">${esc(i.reviewed)}</span>` : ""}</div>
+      <div class="subj">${esc(i.ticket.subject)}</div><div class="note">${esc(i.ticketId)} · ${esc(i.customer?.plan ?? "")} · ${esc(i.triage?.category ?? "no model output")}</div>
+    </div>`).join("");
+}
+function show(id) {
+  current = id; renderList();
+  const i = items.find((x) => x.ticketId === id); const t = i.triage;
+  const red = Object.entries(i.redactions).map(([k, v]) => `${v} ${k}`).join(", ") || "none";
+  document.getElementById("detail").innerHTML = `
+    <div class="card"><h3>Ticket ${esc(i.ticketId)} · ${esc(i.ticket.channel)}</h3><div class="subj">${esc(i.ticket.subject)}</div><pre>${esc(i.ticket.body)}</pre></div>
+    <div class="card"><h3>Decision (rules, not the model)</h3><div class="kv">
+      <span>Status</span><b>${esc(i.decision.status)}</b><span>Team / priority</span><span>${esc(i.decision.team)} · ${esc(i.decision.priority)}</span>
+      <span>Why</span><ul>${i.decision.reasons.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>
+      <span>Redacted before model</span><span>${esc(red)}</span><span>Articles used</span><span>${esc(i.kbHits.join(", ") || "none")}</span>
+      <span>Model</span><span>${esc(i.metrics.model)} · ${i.metrics.latencyMs} ms · $${i.metrics.costUsd.toFixed(5)}</span></div></div>
+    <div class="card"><h3>Draft reply (edit, then approve)</h3>
+      <textarea id="reply">${esc(t?.draft_reply ?? "")}</textarea>
+      <div class="btns"><button class="primary" onclick="act('approve')">Approve</button><button onclick="act('edit')">Save edit</button><button class="danger" onclick="act('reject')">Reject</button></div>
+      <div class="note" id="msg">Nothing is sent automatically. Your decision is written to the audit log.</div></div>`;
+}
+async function act(action) {
+  const r = await fetch("/api/decision", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ id: current, action, reply: document.getElementById("reply").value }) });
+  const j = await r.json(); document.getElementById("msg").textContent = j.note ?? j.error;
+  const i = items.find((x) => x.ticketId === current); i.reviewed = action; renderList();
+}
+load();
+</script>
+</body>
+</html>

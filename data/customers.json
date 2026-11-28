@@ -1,0 +1,12 @@
+[
+  { "id": "C001", "name": "Asha Rao", "plan": "pro", "slaHours": 24 },
+  { "id": "C002", "name": "Vikram Shah", "plan": "free", "slaHours": 72 },
+  { "id": "C003", "name": "Meera Nair", "plan": "pro", "slaHours": 24 },
+  { "id": "C004", "name": "Kabir Logistics Pvt Ltd", "plan": "enterprise", "slaHours": 4 },
+  { "id": "C005", "name": "Rohan Das", "plan": "free", "slaHours": 72 },
+  { "id": "C006", "name": "Sana Iqbal", "plan": "pro", "slaHours": 24 },
+  { "id": "C007", "name": "Dhruv Retail LLP", "plan": "enterprise", "slaHours": 4 },
+  { "id": "C008", "name": "Ishita Verma", "plan": "free", "slaHours": 72 },
+  { "id": "C009", "name": "Arjun Menon", "plan": "pro", "slaHours": 24 },
+  { "id": "C010", "name": "Priya Kulkarni", "plan": "free", "slaHours": 72 }
+]

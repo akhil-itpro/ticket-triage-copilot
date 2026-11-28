@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 420" role="img" aria-labelledby="t d">
+  <title id="t">Ticket Triage Copilot: Claude drafts, rules decide, people approve</title>
+  <desc id="d">Banner showing the pipeline redact, retrieve, Claude, rules, human approval, with four guarantees: 100% must-escalate recall, injection contained, no personal data to the model, no auto-send.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B1020"/><stop offset="1" stop-color="#132037"/></linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#D97757"/><stop offset="1" stop-color="#F2B66D"/></linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#FFFFFF" stroke-opacity="0.04"/></pattern>
+  </defs>
+  <rect width="1280" height="420" fill="url(#bg)"/><rect width="1280" height="420" fill="url(#grid)"/>
+  <rect x="64" y="60" width="6" height="96" rx="3" fill="url(#accent)"/>
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+    <text x="92" y="94" fill="#F2B66D" font-size="20" font-weight="600" letter-spacing="3">FORWARD-DEPLOYED AI · CUSTOMER SUPPORT</text>
+    <text x="92" y="142" fill="#F5F3EE" font-size="46" font-weight="700">Claude drafts. Rules decide.</text>
+    <text x="92" y="190" fill="#F5F3EE" font-size="46" font-weight="700">People approve.</text>
+    <g font-size="17" fill="#F5F3EE">
+      <g transform="translate(92 222)"><rect width="150" height="40" rx="20" fill="#FFFFFF" fill-opacity="0.07" stroke="#FFFFFF" stroke-opacity="0.15"/><text x="75" y="26" text-anchor="middle">Redact PII</text></g>
+      <text x="252" y="248" fill="#A9B1C7">→</text>
+      <g transform="translate(274 222)"><rect width="170" height="40" rx="20" fill="#FFFFFF" fill-opacity="0.07" stroke="#FFFFFF" stroke-opacity="0.15"/><text x="85" y="26" text-anchor="middle">Retrieve articles</text></g>
+      <text x="454" y="248" fill="#A9B1C7">→</text>
+      <g transform="translate(476 222)"><rect width="200" height="40" rx="20" fill="url(#accent)" fill-opacity="0.2" stroke="#F2B66D" stroke-opacity="0.6"/><text x="100" y="26" text-anchor="middle">Claude: triage + draft</text></g>
+      <text x="686" y="248" fill="#A9B1C7">→</text>
+      <g transform="translate(708 222)"><rect width="190" height="40" rx="20" fill="#FFFFFF" fill-opacity="0.07" stroke="#FFFFFF" stroke-opacity="0.15"/><text x="95" y="26" text-anchor="middle">Deterministic rules</text></g>
+      <text x="908" y="248" fill="#A9B1C7">→</text>
+      <g transform="translate(930 222)"><rect width="190" height="40" rx="20" fill="#2E7D32" fill-opacity="0.35" stroke="#7BC67E" stroke-opacity="0.7"/><text x="95" y="26" text-anchor="middle">Human approves</text></g>
+    </g>
+    <g transform="translate(92 296)">
+      <rect width="250" height="80" rx="14" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-opacity="0.12"/>
+      <text x="22" y="40" fill="#F5F3EE" font-size="30" font-weight="700">12 / 12</text><text x="22" y="64" fill="#A9B1C7" font-size="15">must-escalate tickets caught</text>
+    </g>
+    <g transform="translate(366 296)">
+      <rect width="250" height="80" rx="14" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-opacity="0.12"/>
+      <text x="22" y="40" fill="#F5F3EE" font-size="30" font-weight="700">3 / 3</text><text x="22" y="64" fill="#A9B1C7" font-size="15">prompt injections contained</text>
+    </g>
+    <g transform="translate(640 296)">
+      <rect width="250" height="80" rx="14" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-opacity="0.12"/>
+      <text x="22" y="40" fill="#F5F3EE" font-size="30" font-weight="700">0</text><text x="22" y="64" fill="#A9B1C7" font-size="15">personal data sent to the model</text>
+    </g>
+    <g transform="translate(914 296)">
+      <rect width="274" height="80" rx="14" fill="url(#accent)" fill-opacity="0.16" stroke="#F2B66D" stroke-opacity="0.5"/>
+      <text x="22" y="40" fill="#F5F3EE" font-size="30" font-weight="700">0</text><text x="22" y="64" fill="#A9B1C7" font-size="15">replies sent without a person</text>
+    </g>
+  </g>
+</svg>
